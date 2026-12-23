@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trademark Infringement · Bluepear</title>
+  <link rel="stylesheet" href="style.css?v=project-filter">
+  <link rel="stylesheet" href="case.css?v=shared-strokes">
+  <link rel="stylesheet" href="projects.css?v=domain-links">
+  <script defer src="ui.js?v=project-filter"></script>
+  <script defer src="case.js?v=project-filter"></script>
+  <script defer src="exports.js?v=rights-1"></script>
+  <script defer src="app.js?v=project-filter"></script>
+  <script defer src="rights.js?v=rights-1"></script>
+  <script defer src="projects.js?v=domain-links"></script>
+  <script defer src="sidebar.js?v=phone-nav"></script>
+  <script defer src="components.js?v=shared-ui-2"></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+    <defs>
+      <filter id="sidebar-active-icon" color-interpolation-filters="sRGB">
+        <feFlood style="flood-color: var(--purple)"/>
+        <feComposite in2="SourceAlpha" operator="in"/>
+      </filter>
+      <filter id="logo-texture" x="-50%" y="-60%" width="200%" height="220%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.94" numOctaves="2" seed="23" result="grain"/>
+        <feDisplacementMap in="SourceGraphic" in2="grain" scale="37" xChannelSelector="R" yChannelSelector="G" result="specks"/>
+        <feGaussianBlur in="specks" stdDeviation=".42" result="soft"/>
+        <feComposite in="specks" in2="soft" operator="arithmetic" k2=".65" k3=".35"/>
+      </filter>
+    </defs>
+  </svg>
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+    <header class="side-header">
+      <div class="side-logo" role="img" aria-label="Bluepear">
+        <img class="pear-top" alt="" src="assets/pear-top.png">
+        <img class="pear-body" alt="" src="assets/pear-body.png">
+        <img class="pear-leaf" alt="" src="assets/pear-leaf.svg">
+        <img class="side-wordmark" alt="" src="assets/menu-wordmark.svg">
+      </div>
+      <button type="button" id="expand-sidebar" class="side-toggle" aria-controls="sidebar"
+        aria-expanded="false" aria-label="Expand sidebar" title="Expand sidebar">
+        <img alt="" src="assets/menu-collapse.svg?v=rounded">
+      </button>
+      <button type="button" id="collapse-sidebar" class="side-toggle" aria-controls="sidebar"
+        aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar" hidden>
+        <img alt="" src="assets/menu-collapse.svg?v=rounded">
+      </button>
+    </header>
+    <nav id="side-main" class="side-nav" aria-label="Product"></nav>
+    <div id="expand-sidebar-space" class="side-spacer" aria-hidden="true"></div>
+    <nav id="side-bottom" class="side-nav" aria-label="Support and account"></nav>
+  </aside>
+
+  <main class="app-shell">
+    <section id="projects-content" class="workspace" aria-labelledby="projects-title" hidden>
+      <div id="project-scroll">
+        <header id="projects-heading" class="heading" hidden></header>
+        <div id="project-body"></div>
+      </div>
+    </section>
+    <section id="complaints-content" class="workspace" aria-label="Trademark complaints">
+      <div id="complaints-scroll" class="complaints-scroll" role="region" aria-label="Complaint results" tabindex="0">
+        <div class="results-header">
+          <header id="complaints-heading" class="heading">
+            <div class="page-title">
+              <p class="crumb">Affiliate Compliance</p>
+              <h1 tabindex="-1">Trademark Infringement</h1>
+            </div>
+          </header>
+          <div class="toolbar">
+            <nav id="overview" class="overview" aria-label="Complaint stages"></nav>
+            <div class="toolbar-group">
+              <label class="control search-field">
+                <img alt="" src="assets/search-rounded.svg">
+                <input id="search" type="search" aria-label="Search domains or case IDs" placeholder="Domain or case ID">
+              </label>
+              <details class="picker date-picker">
+                <summary class="control date-field">
+                  <img alt="" src="assets/calendar.svg?v=rounded">
+                  <span id="date-label">All time</span>
+                  <img alt="" src="assets/chevron.svg">
+                </summary>
+                <div class="picker-options" role="group" aria-label="Choose date range">
+                  <button type="button" data-act="days" data-value="3">Last 3 days</button>
+                  <button type="button" data-act="days" data-value="7">Last 7 days</button>
+                  <button type="button" data-act="days" data-value="30">Last 30 days</button>
+                  <button type="button" data-act="days" data-value="">All time</button>
+                </div>
+              </details>
+              <button type="button" id="filter-button" class="control" data-act="filters" aria-label="Filters" title="Filters">
+                <img alt="" src="assets/filters.svg?v=rounded"><span>Filters</span>
+              </button>
+              <details class="picker export-picker">
+                <summary class="control export-button" aria-label="Export" title="Export">
+                  <img alt="" src="assets/download.svg?v=rounded"><span>Export</span>
+                </summary>
+                <div class="picker-options" role="group" aria-label="Export format">
+                  <button type="button" data-act="export" data-value="csv"><img alt="" src="assets/export-csv.svg">Spreadsheet (CSV)</button>
+                  <button type="button" data-act="export" data-value="pdf"><img alt="" src="assets/export-pdf.svg">PDF</button>
+                  <button type="button" data-act="export" data-value="docx"><img alt="" src="assets/export-docx.svg">Word (DOCX)</button>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+        <div id="content"></div>
+      </div>
+      <div id="bulk-actions" class="large-controls" role="group" aria-label="Selected complaints" hidden>
+        <label class="bulk-count" title="Clear selection">
+          <input type="checkbox" class="check" id="clear-selection" aria-label="Clear selection" checked>
+          <span id="selected-count" aria-live="polite"></span>
+        </label>
+        <button type="button" class="control" data-act="whitelist">
+          <img alt="" src="assets/whitelist.svg">Add to whitelist
+        </button>
+        <button type="button" id="submit-button" class="control submit-button" data-act="confirm">
+          <img alt="" src="assets/submit.svg">Submit
+        </button>
+      </div>
+      <footer id="pagination" class="pagination">
+        <span class="pagination-details" aria-live="polite"></span>
+        <nav class="page-buttons" aria-label="Complaint pages"></nav>
+      </footer>
+    </section>
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <a href="#complaints"><img alt="" src="assets/nav-protection.svg">Complaints</a>
+      <a href="#projects"><img alt="" src="assets/nav-projects.svg">Projects</a>
+      <button type="button" data-act="help"><img alt="" src="assets/nav-help.svg">Help</button>
+      <button type="button" aria-haspopup="dialog" aria-controls="more-menu"><img alt="" src="assets/nav-tools.svg">More</button>
+    </nav>
+  </main>
+  <dialog id="more-menu" aria-labelledby="more-title">
+    <header><h2 id="more-title">More</h2>
+      <button type="button" class="control control-icon close" aria-label="Close menu"><img alt="" src="assets/close.svg"></button>
+    </header>
+  </dialog>
+
+  <main id="components" hidden>
+    <header>
+      <div class="page-title">
+        <p class="crumb">Bluepear</p>
+        <h1 tabindex="-1">Components</h1>
+      </div>
+      <nav aria-label="Preview">
+        <a class="control" href="#wireframe">Wireframe</a>
+        <a class="control submit-button" href="#complaints">Prototype</a>
+      </nav>
+    </header>
+    <section>
+      <h2>Secondary Small · 32 px</h2>
+      <div class="samples">
+        <button type="button" class="control control-small" data-act="evidence" data-value="14"><img alt="" src="assets/view.svg">View details</button>
+        <button type="button" class="control control-small" disabled><img alt="" src="assets/view.svg">View details</button>
+        <button type="button" class="control control-small control-icon" data-act="evidence" data-value="14" aria-label="View details" title="View details"><img alt="" src="assets/view.svg"></button>
+      </div>
+    </section>
+    <section>
+      <h2>Tertiary · 32 px</h2>
+      <div class="samples" id="sample-tertiary"></div>
+    </section>
+    <section>
+      <h2>Buttons · 36 px</h2>
+      <div class="samples">
+        <button class="control submit-button" data-act="help">Quick tour</button>
+        <button class="control" data-act="settings">Trademark settings</button>
+        <button class="control control-icon" data-act="help" aria-label="Help"><img alt="" src="assets/nav-help.svg?v=rounded"></button>
+        <button class="control submit-button" disabled><img alt="" src="assets/submit.svg">Submit</button>
+      </div>
+    </section>
+    <section>
+      <h2>Large controls · 44 px</h2>
+      <div class="samples large-controls">
+        <button class="control submit-button" data-act="help">Quick tour</button>
+        <button class="control" data-act="settings">Trademark settings</button>
+        <button class="control" data-act="filters"><img alt="" src="assets/filters.svg?v=rounded">Filters</button>
+        <input class="text-field" aria-label="Example domain" placeholder="Domain">
+      </div>
+    </section>
+    <section>
+      <h2>Text fields</h2>
+      <div class="samples fields">
+        <label>Ad URL
+          <input class="text-field" type="url" placeholder="https://example.com/ad" aria-describedby="url-message">
+          <span id="url-message" aria-live="polite"></span>
+        </label>
+        <label>Search
+          <span class="control search-field"><img alt="" src="assets/search-rounded.svg"><input type="search" placeholder="Search..." aria-label="Search statuses"></span>
+        </label>
+        <label>Domain<input class="text-field" value="nomadcover.io" disabled></label>
+      </div>
+    </section>
+    <section>
+      <h2>Tabs and status labels</h2>
+      <div class="overview" aria-label="Stages"></div>
+      <div class="samples" id="sample-statuses" aria-live="polite"></div>
+    </section>
+    <section>
+      <h2>Checkboxes</h2>
+      <div class="samples">
+        <label><input class="check" type="checkbox">Default</label>
+        <label><input class="check" type="checkbox" checked>Selected</label>
+        <label><input class="check" type="checkbox" disabled>Disabled</label>
+      </div>
+    </section>
+  </main>
+  <dialog id="modal" aria-labelledby="modal-title"><div id="modal-body"></div></dialog>
+  <div id="status-hint" popover="manual" role="tooltip"></div>
+  <div role="status" aria-live="polite" id="notice"></div>
+</body>
+</html>
