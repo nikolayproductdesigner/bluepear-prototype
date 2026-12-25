@@ -105,13 +105,14 @@ a { color: inherit; text-decoration: none; }
 [hidden] { display: none !important; }
 
 .sidebar {
+  --sidebar-outline: inset 0 0 0 var(--control-stroke) rgb(var(--stroke-rgb) / 7%);
   position: fixed;
   inset: var(--panel-inset) auto var(--panel-inset) var(--panel-inset);
   z-index: 2;
   display: flex;
   flex-direction: column;
   width: 56px;
-  box-shadow: var(--outline);
+  box-shadow: var(--sidebar-outline);
   padding: var(--panel-inset);
   border-radius: var(--panel-radius);
   background: var(--panel-fill);
@@ -312,7 +313,7 @@ a { color: inherit; text-decoration: none; }
 }
 @media (600px <= width < 1280px) {
   .sidebar.is-expanded {
-    box-shadow: var(--outline), 0 8px 28px #20202214, 0 2px 6px #20202208;
+    box-shadow: var(--sidebar-outline), 0 8px 28px #20202214, 0 2px 6px #20202208;
   }
   #expand-sidebar img { opacity: 1; }
   .sidebar:not(.is-expanded) .side-logo { visibility: hidden; }
