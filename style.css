@@ -112,7 +112,7 @@ a { color: inherit; text-decoration: none; }
   flex-direction: column;
   width: 56px;
   box-shadow: var(--outline);
-  padding: 8px;
+  padding: var(--panel-inset);
   border-radius: var(--panel-radius);
   background: var(--panel-fill);
 }
@@ -120,29 +120,47 @@ a { color: inherit; text-decoration: none; }
 .sidebar.is-expanded {
   --nav-hover: var(--secondary-button-hover);
   width: var(--sidebar-expanded-width);
-  overflow-y: auto;
-  overscroll-behavior: contain;
 }
 
-:is(.sidebar.is-expanded, #more-menu) {
+.side-scroll { display: contents; }
+@media (width >= 600px) {
+  .sidebar.is-expanded { overflow: clip; }
+  .sidebar.is-expanded .side-header { clip-path: inset(-7px 0 0); }
+  /* Keep the scrollbar inside the side insets, outside the 236px rows. */
+  .sidebar.is-expanded .side-scroll {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    min-height: 0;
+    margin-inline: -6px;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+  }
+  .sidebar.is-expanded .side-nav {
+    width: min(100%, calc(var(--sidebar-expanded-width) - 2 * var(--panel-inset)));
+  }
+}
+
+:is(.side-scroll, #more-menu) {
   scrollbar-width: thin;
   scrollbar-color: rgb(var(--stroke-rgb) / 24%) transparent;
-  scrollbar-gutter: stable;
+  scrollbar-gutter: stable both-edges;
 }
 
 @supports selector(::-webkit-scrollbar) {
-  :is(.sidebar.is-expanded, #more-menu) {
+  :is(.side-scroll, #more-menu) {
     scrollbar-width: auto;
     scrollbar-color: auto;
   }
-  :is(.sidebar.is-expanded, #more-menu)::-webkit-scrollbar { width: 6px; background: transparent; }
-  :is(.sidebar.is-expanded, #more-menu)::-webkit-scrollbar-thumb {
+  :is(.side-scroll, #more-menu)::-webkit-scrollbar { width: 6px; background: transparent; }
+  :is(.side-scroll, #more-menu)::-webkit-scrollbar-thumb {
     border-inline: 1px solid transparent;
     border-radius: 100px;
     background: rgb(var(--stroke-rgb) / 24%);
     background-clip: padding-box;
   }
-  :is(.sidebar.is-expanded, #more-menu)::-webkit-scrollbar-thumb:hover {
+  :is(.side-scroll, #more-menu)::-webkit-scrollbar-thumb:hover {
     background-color: rgb(var(--stroke-rgb) / 38%);
   }
 }
@@ -150,13 +168,6 @@ a { color: inherit; text-decoration: none; }
 .side-nav, .side-header { flex: none; }
 .side-header { display: flex; position: relative; height: 48px; }
 .side-toggle { margin-top: 4px; }
-.sidebar.is-expanded .side-header {
-  position: sticky;
-  z-index: 1;
-  top: 0;
-  background: var(--panel-fill);
-  box-shadow: 0 -8px var(--panel-fill);
-}
 .side-logo, .side-item {
   position: relative;
   display: flex;
@@ -947,7 +958,7 @@ small, .subtle, .group-heading, .review-group h3, .registrations h3, #registrati
 }
 
 @media (max-height: 520px) {
-  .sidebar { overflow-y: auto; scrollbar-width: none; }
+  .sidebar:not(.is-expanded) { overflow-y: auto; scrollbar-width: none; }
   .side-spacer { min-height: 8px; }
   .sidebar:not(.is-expanded) .side-header { position: sticky; top: 0; z-index: 1; background: var(--panel-fill); }
 }
@@ -964,7 +975,6 @@ button, .control, .side-subitem, .side-item, .count, .check, .page-select summar
   box-shadow: var(--secondary-shadow);
 }
 .sidebar { transition: width 180ms ease-out; }
-.sidebar.is-expanded { overflow-x: hidden; }
 @media (width >= 1280px) {
   .app-shell { transition: margin-left 180ms ease-out; }
 }
